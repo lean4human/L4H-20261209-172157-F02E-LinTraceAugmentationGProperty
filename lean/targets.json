@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172157-F02E-LinTraceAugmentationGProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $A,X,B\\in\\mathbb C^{n\\times n}$ be such that\n$$\nW=\\begin{pmatrix}A&X\\\\X^*&B\\end{pmatrix}\n$$\nis positive semidefinite, where $X^*$ denotes the conjugate transpose. Put $\\Phi(T)=T+\\operatorname{tr}(T)I_n$, with $I_n$ the identity matrix.\n\nDoes the augmented block matrix have the g-property? Equivalently, is it true that\n$$\ns_j\\bigl(\\Phi(X)\\bigr)\\le \\lambda_j\\bigl(\\Phi(A)\\mathbin{\\#}\\Phi(B)\\bigr)\n\\qquad (j=1,\\ldots,n)\n$$\nfor every such $W$? Here $s_j$ and $\\lambda_j$ denote singular values and Hermitian eigenvalues, each listed in nonincreasing order with multiplicity. The symbol $\\#$ is the matrix geometric mean. For positive definite $P,Q$ it is $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$, extended to positive semidefinite inputs by the limit of $(P+\\varepsilon I_n)\\mathbin{\\#}(Q+\\varepsilon I_n)$ as $\\varepsilon\\downarrow 0$.",
+          "title": "Lin’s conjecture on the g-property of trace augmentation",
+          "value": "The comparison bounds each individual singular value of the augmented off-diagonal block by the corresponding eigenvalue of the geometric mean of the augmented diagonal blocks."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $A,X,B\\in\\mathbb C^{n\\times n}$，且分块矩阵\n$$\nW=\\begin{pmatrix}A&X\\\\X^*&B\\end{pmatrix}\n$$\n为半正定，其中 $X^*$ 表示共轭转置。令 $\\Phi(T)=T+\\operatorname{tr}(T)I_n$，其中 $I_n$ 是单位矩阵。\n\n逐块迹增广后的矩阵是否具有 g-性质？等价地，对每个这样的 $W$ 是否都有\n$$\ns_j\\bigl(\\Phi(X)\\bigr)\\le \\lambda_j\\bigl(\\Phi(A)\\mathbin{\\#}\\Phi(B)\\bigr)\n\\qquad (j=1,\\ldots,n)?\n$$\n这里 $s_j$ 和 $\\lambda_j$ 分别表示奇异值和厄米矩阵的特征值，均按非增顺序排列并计重数。$\\#$ 表示矩阵几何平均。对正定矩阵 $P,Q$，它等于 $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$。对半正定输入，取 $\\varepsilon\\downarrow 0$ 时 $(P+\\varepsilon I_n)\\mathbin{\\#}(Q+\\varepsilon I_n)$ 的极限。",
+          "title": "Lin 的迹增广 g-性质猜想",
+          "value": "这一比较以增广对角块的几何平均的对应特征值，逐一约束增广非对角块的奇异值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minghua Lin"
+        ],
+        "locator": "arXiv:1609.08231v1, §3, p. 7, the common hypothesis immediately before Examples 3.5–3.6 and the final paragraph of Example 3.5. Spectral ordering and the geometric mean appear on pp. 1–2, with the g-property in Definition 1.1(iv), p. 2. The archive records the original as Conjecture 3.1, p. 124, DOI 10.13001/1081-3810.3108.",
+        "path": "README.md",
+        "prior_credit": "Minghua Lin proposed the g-property comparison. In Example 3.5 he reports the PPT and lg-property results and cites his journal paper for the a-property result. The TrureTuring team provides a complete formal proof of the g-property at the cited fixed revision.",
+        "revision": "11799515e13f2379b1b3764f0ce9d21d63b7a709",
+        "sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b"
+      },
+      "state": "preparing",
+      "target_digest": "ee71c7adab4016a99a9f2113204d92cd5643c94129afda07cff9cffe5e111cab"
+    }
+  }
 }
