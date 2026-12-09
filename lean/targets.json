@@ -24,6 +24,30 @@
           "value": "这一比较以增广对角块的几何平均的对应特征值，逐一约束增广非对角块的奇异值。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin 0 contains no rank. Singular nonzero positive semidefinite diagonal blocks become positive definite after augmentation. A zero diagonal block forces X = 0 and gives the zero geometric mean.",
+        "correspondence": {
+          "conclusion": "For each rank, the singular value of the augmented off-diagonal block is at most the eigenvalue at the same rank of the geometric mean of the two augmented diagonal blocks.",
+          "correspondence": "The two spectral indices differ only by the shift from paper positions 1 through n to Lean values 0 through n−1. The functional calculus mean agrees with the positive definite formula and gives the limiting value on each zero input case in the target domain.",
+          "definitions": "The trace shift uses coefficient one and preserves the lower-block adjoint. The singular values are the decreasing square roots of Gram eigenvalues and the right side is the decreasing spectrum of the positive semidefinite geometric mean.",
+          "hypotheses": "The original matrix with blocks A, X, Xᴴ and B is positive semidefinite. Its blocks are complex and square of a common order. Positive partial transpose of the augmented matrix is cited by Lin as prior work.",
+          "reviewer": "site-review-wHb0p0TTKp_aLelm9dngX0gcKr0k4uTEwUdUg_BGuOs",
+          "scope": "The target covers the complete comparison from Example 3.5 at the fixed trace coefficient one. Example 3.6 concerns a different map and presents separate g-property and a-property questions.",
+          "source_statement": "Lin’s Example 3.5 on p. 7 asks for the g-property of the block matrix obtained by applying the trace shift to every block in the common positive semidefinite setup. Definition 1.1(iv) on p. 2 gives the inequality that is frozen here."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the augmentation, singular value and geometric mean used in the proposition. The paper cites earlier PPT and arithmetic-property results. The team proof is recorded separately as a fixed citation.",
+        "domains": "The matrices in Lean are indexed by Fin n on both axes over the complex numbers. Take n positive for the source and use j : Fin n for all its spectral ranks.",
+        "evidence": {
+          "audit_sha256": "c5447023da17140529cea2636f9664388c935dd88a7d45a62d6d6853c004d60b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec3648444ad615efeccee3d3fa66e8e44cf6cb39dee3c854a92dfa57d5c20dcc"
+        },
+        "nonvacuity": "In order one let A = X = B = [1]. The original block matrix is positive semidefinite of rank one and the sole spectral index compares 2 with 2. The all-zero input also satisfies the same hypotheses.",
+        "preparer": "site-publication-11799515e13f2379b1b3764f0ce9d21d63b7a709",
+        "reviewer": "site-review-wHb0p0TTKp_aLelm9dngX0gcKr0k4uTEwUdUg_BGuOs",
+        "source_sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b",
+        "target_digest": "ee71c7adab4016a99a9f2113204d92cd5643c94129afda07cff9cffe5e111cab"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "11799515e13f2379b1b3764f0ce9d21d63b7a709",
         "sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee71c7adab4016a99a9f2113204d92cd5643c94129afda07cff9cffe5e111cab"
     }
   }
