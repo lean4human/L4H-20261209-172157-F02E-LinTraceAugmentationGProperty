@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $A,X,B\\in\\mathbb C^{n\\times n}$ be such that\n$$\nW=\\begin{pmatrix}A&X\\\\X^*&B\\end{pmatrix}\n$$\nis positive semidefinite",
+      "id": "complex-block-psd",
+      "lean_fragment": "  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ)\n    (_ : (fromBlocks A X Xᴴ B).PosSemidef) (j : Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $X^*$ denotes the conjugate transpose. Put $\\Phi(T)=T+\\operatorname{tr}(T)I_n$, with $I_n$ the identity matrix.",
+      "id": "trace-augmentation",
+      "lean_fragment": "def LinTraceAugmentation.augment {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  T + (((1 : ℝ) : ℂ) * T.trace) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $s_j$ and $\\lambda_j$ denote singular values and Hermitian eigenvalues, each listed in nonincreasing order with multiplicity.",
+      "id": "decreasing-spectra",
+      "lean_fragment": "noncomputable def LinTraceAugmentation.singularValue {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ) (j : Fin (Fintype.card (Fin n))) : ℝ :=\n  let values : Multiset ℝ := Finset.univ.val.map (fun i =>\n    Real.sqrt ((isHermitian_mul_conjTranspose_self T.conjTranspose).eigenvalues i))\n  let sorted := values.sort (· ≥ ·)\n  sorted.get ⟨j.val, by\n    rw [Multiset.length_sort]\n    simpa [values] using j.isLt⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbol $\\#$ is the matrix geometric mean. For positive definite $P,Q$ it is $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$, extended to positive semidefinite inputs by the limit of $(P+\\varepsilon I_n)\\mathbin{\\#}(Q+\\varepsilon I_n)$ as $\\varepsilon\\downarrow 0$.",
+      "id": "matrix-geometric-mean",
+      "lean_fragment": "noncomputable def LinTraceAugmentation.geometricMean {n : ℕ}\n    (P Q : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  let S := cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) P⁻¹\n  let R := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) P⁻¹\n  R * cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) (S * Q * S) * R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the augmented block matrix have the g-property? Equivalently, is it true that\n$$\ns_j\\bigl(\\Phi(X)\\bigr)\\le \\lambda_j\\bigl(\\Phi(A)\\mathbin{\\#}\\Phi(B)\\bigr)\n\\qquad (j=1,\\ldots,n)\n$$\nfor every such $W$?",
+      "id": "componentwise-g-property",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ)\n    (_ : (fromBlocks A X Xᴴ B).PosSemidef) (j : Fin n),\n    let i : Fin (Fintype.card (Fin n)) := ⟨j.val, by simpa using j.isLt⟩\n    LinTraceAugmentation.singularValue (LinTraceAugmentation.augment X) i ≤\n      (linTraceAugmentation_mean_isHermitian\n        (LinTraceAugmentation.augment A) (LinTraceAugmentation.augment B)).eigenvalues₀ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The blocks are complex square matrices of the same size and the original block matrix $W$ is positive semidefinite. The quantifier covers singular and zero diagonal blocks.",
+      "id": "singular-and-zero-blocks",
+      "lean_fragment": "  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ)\n    (_ : (fromBlocks A X Xᴴ B).PosSemidef) (j : Fin n),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11799515e13f2379b1b3764f0ce9d21d63b7a709",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the componentwise g-property in every positive order under the original positive semidefinite block hypothesis and includes singular and zero diagonal blocks.",
+      "credit": "Minghua Lin posed the comparison in Example 3.5 of arXiv:1609.08231v1. The archive locates the journal conjecture in his 2016 paper. Lin cites prior PPT and arithmetic-mean results, and TrureTuring provides the separately cited fixed formal proof.",
+      "motivation": "The question asks whether trace augmentation yields a bound at each singular-value rank. Example 3.5 reports the arithmetic-mean comparison and the partial-product comparison, which give different information about the spectrum.",
+      "statement": "For each positive integer $n$, let $A,X,B\\in\\mathbb C^{n\\times n}$ be such that\n$$\nW=\\begin{pmatrix}A&X\\\\X^*&B\\end{pmatrix}\n$$\nis positive semidefinite, where $X^*$ denotes the conjugate transpose. Put $\\Phi(T)=T+\\operatorname{tr}(T)I_n$, with $I_n$ the identity matrix.\n\nDoes the augmented block matrix have the g-property? Equivalently, is it true that\n$$\ns_j\\bigl(\\Phi(X)\\bigr)\\le \\lambda_j\\bigl(\\Phi(A)\\mathbin{\\#}\\Phi(B)\\bigr)\n\\qquad (j=1,\\ldots,n)\n$$\nfor every such $W$? Here $s_j$ and $\\lambda_j$ denote singular values and Hermitian eigenvalues, each listed in nonincreasing order with multiplicity. The symbol $\\#$ is the matrix geometric mean. For positive definite $P,Q$ it is $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$, extended to positive semidefinite inputs by the limit of $(P+\\varepsilon I_n)\\mathbin{\\#}(Q+\\varepsilon I_n)$ as $\\varepsilon\\downarrow 0$.",
+      "title": "Lin’s conjecture on the g-property of trace augmentation"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留原分块矩阵半正定的假设，在所有正阶上陈述逐项 g-性质，并涵盖奇异对角块和零对角块。",
+      "credit": "Minghua Lin 在 arXiv:1609.08231v1 例 3.5 提出该比较，档案另记其 2016 年期刊论文猜想 3.1。Lin 引述了 PPT 和算术平均的已有结果，完整形式化证明归于固定声明所引的 TrureTuring 团队。",
+      "motivation": "迹增广后，原文已知算术平均的逐项界和几何平均的部分积界。本题问几何平均能否逐一控制每个位置的奇异值。",
+      "statement": "对每个正整数 $n$，设 $A,X,B\\in\\mathbb C^{n\\times n}$，且分块矩阵\n$$\nW=\\begin{pmatrix}A&X\\\\X^*&B\\end{pmatrix}\n$$\n为半正定，其中 $X^*$ 表示共轭转置。令 $\\Phi(T)=T+\\operatorname{tr}(T)I_n$，其中 $I_n$ 是单位矩阵。\n\n逐块迹增广后的矩阵是否具有 g-性质？等价地，对每个这样的 $W$ 是否都有\n$$\ns_j\\bigl(\\Phi(X)\\bigr)\\le \\lambda_j\\bigl(\\Phi(A)\\mathbin{\\#}\\Phi(B)\\bigr)\n\\qquad (j=1,\\ldots,n)?\n$$\n这里 $s_j$ 和 $\\lambda_j$ 分别表示奇异值和厄米矩阵的特征值，均按非增顺序排列并计重数。$\\#$ 表示矩阵几何平均。对正定矩阵 $P,Q$，它等于 $P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$。对半正定输入，取 $\\varepsilon\\downarrow 0$ 时 $(P+\\varepsilon I_n)\\mathbin{\\#}(Q+\\varepsilon I_n)$ 的极限。",
+      "title": "Lin 的迹增广 g-性质猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172157-F02E-LinTraceAugmentationGProperty",
+  "review_scope": {
+    "boundary_cases": "Fin 0 contains no rank. Singular nonzero positive semidefinite diagonal blocks become positive definite after augmentation. A zero diagonal block forces X = 0 and gives the zero geometric mean.",
+    "correspondence": {
+      "conclusion": "For each rank, the singular value of the augmented off-diagonal block is at most the eigenvalue at the same rank of the geometric mean of the two augmented diagonal blocks.",
+      "correspondence": "The two spectral indices differ only by the shift from paper positions 1 through n to Lean values 0 through n−1. The functional calculus mean agrees with the positive definite formula and gives the limiting value on each zero input case in the target domain.",
+      "definitions": "The trace shift uses coefficient one and preserves the lower-block adjoint. The singular values are the decreasing square roots of Gram eigenvalues and the right side is the decreasing spectrum of the positive semidefinite geometric mean.",
+      "hypotheses": "The original matrix with blocks A, X, Xᴴ and B is positive semidefinite. Its blocks are complex and square of a common order. Positive partial transpose of the augmented matrix is cited by Lin as prior work.",
+      "reviewer": "site-review-wHb0p0TTKp_aLelm9dngX0gcKr0k4uTEwUdUg_BGuOs",
+      "scope": "The target covers the complete comparison from Example 3.5 at the fixed trace coefficient one. Example 3.6 concerns a different map and presents separate g-property and a-property questions.",
+      "source_statement": "Lin’s Example 3.5 on p. 7 asks for the g-property of the block matrix obtained by applying the trace shift to every block in the common positive semidefinite setup. Definition 1.1(iv) on p. 2 gives the inequality that is frozen here."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines the augmentation, singular value and geometric mean used in the proposition. The paper cites earlier PPT and arithmetic-property results. The team proof is recorded separately as a fixed citation.",
+    "domains": "The matrices in Lean are indexed by Fin n on both axes over the complex numbers. Take n positive for the source and use j : Fin n for all its spectral ranks.",
+    "nonvacuity": "In order one let A = X = B = [1]. The original block matrix is positive semidefinite of rank one and the sole spectral index compares 2 with 2. The all-zero input also satisfies the same hypotheses.",
+    "preparer": "site-publication-11799515e13f2379b1b3764f0ce9d21d63b7a709",
+    "reviewer": "site-review-wHb0p0TTKp_aLelm9dngX0gcKr0k4uTEwUdUg_BGuOs",
+    "source_sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b",
+    "target_digest": "ee71c7adab4016a99a9f2113204d92cd5643c94129afda07cff9cffe5e111cab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "arXiv:1609.08231v1, §3, p. 7, the common hypothesis immediately before Examples 3.5–3.6 and the final paragraph of Example 3.5. Spectral ordering and the geometric mean appear on pp. 1–2, with the g-property in Definition 1.1(iv), p. 2. The archive records the original as Conjecture 3.1, p. 124, DOI 10.13001/1081-3810.3108.",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin proposed the g-property comparison. In Example 3.5 he reports the PPT and lg-property results and cites his journal paper for the a-property result. The TrureTuring team provides a complete formal proof of the g-property at the cited fixed revision.",
+    "revision": "11799515e13f2379b1b3764f0ce9d21d63b7a709",
+    "sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b"
+  },
+  "source_digest": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b",
+  "sources": {
+    "README.md": {
+      "sha256": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-! The target uses the spectral definitions from TrureTuring at\n0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.\nThe singular-value definitions there credit Alex Meiburg's Physlib code (Apache-2.0). -/\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- The trace augmentation from Example 3.5. -/\ndef LinTraceAugmentation.augment {n : ℕ} (T : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  T + (((1 : ℝ) : ℂ) * T.trace) • 1\n\n/-- Sorted square roots of the eigenvalues of the Gram matrix. -/\nnoncomputable def LinTraceAugmentation.singularValue {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ) (j : Fin (Fintype.card (Fin n))) : ℝ :=\n  let values : Multiset ℝ := Finset.univ.val.map (fun i =>\n    Real.sqrt ((isHermitian_mul_conjTranspose_self T.conjTranspose).eigenvalues i))\n  let sorted := values.sort (· ≥ ·)\n  sorted.get ⟨j.val, by\n    rw [Multiset.length_sort]\n    simpa [values] using j.isLt⟩\n\n/-- The matrix geometric mean in the inverse-base CFC form. On the augmented\ndiagonal inputs it gives the positive definite mean or the zero-block value. -/\nnoncomputable def LinTraceAugmentation.geometricMean {n : ℕ}\n    (P Q : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  let S := cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) P⁻¹\n  let R := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) P⁻¹\n  R * cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) (S * Q * S) * R\n\nprivate theorem linTraceAugmentation_mean_isHermitian {n : ℕ}\n    (P Q : Matrix (Fin n) (Fin n) ℂ) :\n    (LinTraceAugmentation.geometricMean P Q).IsHermitian := by\n  let S := cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) P⁻¹\n  let R := cfc (fun x : ℝ => x ^ (-(1 / 2 : ℝ))) P⁻¹\n  let M := cfc (fun x : ℝ => x ^ (1 / 2 : ℝ)) (S * Q * S)\n  have hR : R.IsHermitian := cfc_predicate _ _\n  have hM : M.IsHermitian := cfc_predicate _ _\n  change (R * M * R)ᴴ = R * M * R\n  rw [conjTranspose_mul, conjTranspose_mul, hR.eq, hM.eq, Matrix.mul_assoc]\n\n/-- The augmented block matrix has Lin's g-property. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A X B : Matrix (Fin n) (Fin n) ℂ)\n    (_ : (fromBlocks A X Xᴴ B).PosSemidef) (j : Fin n),\n    let i : Fin (Fintype.card (Fin n)) := ⟨j.val, by simpa using j.isLt⟩\n    LinTraceAugmentation.singularValue (LinTraceAugmentation.augment X) i ≤\n      (linTraceAugmentation_mean_isHermitian\n        (LinTraceAugmentation.augment A) (LinTraceAugmentation.augment B)).eigenvalues₀ i\n",
+    "state": "preparing",
+    "target_digest": "ee71c7adab4016a99a9f2113204d92cd5643c94129afda07cff9cffe5e111cab"
+  },
+  "target_id": "proposition"
+}

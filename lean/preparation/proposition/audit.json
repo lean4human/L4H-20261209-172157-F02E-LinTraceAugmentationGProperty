@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A and B are positive semidefinite as principal blocks and may be singular or zero. Fin 0 has no index, so the extra dimension creates no case.",
+      "clause": "complex-block-psd",
+      "conclusion": "For each such input the target gives the indexed comparison after applying the same augmentation to the three blocks that enter the inequality.",
+      "definitions": "Matrix.fromBlocks places A and B on the diagonal, X at the upper right and Xᴴ at the lower left, where Xᴴ denotes conjugate transpose.",
+      "dependencies": "The matrix type, block constructor, conjugate transpose and PosSemidef predicate come from Mathlib. PPT of the image is reported in the literature.",
+      "hypotheses": "The single matrix assumption is positive semidefiniteness of the original block matrix W, as in the common introduction to Examples 3.5 and 3.6.",
+      "nonvacuity": "At n = 1, taking all three blocks to be the scalar 1 produces a positive semidefinite rank-one block matrix and an actual index.",
+      "quantifiers": "The paper ranges over every positive order and every triple of complex square blocks of that order. Fin n fixes the common order in Lean.",
+      "scope_and_credit": "The complex-matrix convention is on p. 1 and the quantified positive semidefinite setup is immediately before Example 3.5 on p. 7 of Lin’s arXiv paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Augmentation sends zero to zero. A nonzero positive semidefinite diagonal block has a strictly positive trace, so its augmentation is positive definite.",
+      "clause": "trace-augmentation",
+      "conclusion": "The three augmented blocks in the inequality are Φ(X), Φ(A), and Φ(B). The trace commutes with conjugate transpose up to scalar conjugation, so Φ(Xᴴ) = Φ(X)ᴴ.",
+      "definitions": "The coefficient 1 in the complex scalar product leaves T.trace unchanged, and scalar multiplication of the matrix 1 gives the required trace multiple of the identity.",
+      "dependencies": "Mathlib supplies the trace, complex scalar operations and the identity matrix. The augmentation is defined directly in the frozen target.",
+      "hypotheses": "The original block need only be positive semidefinite. The off-diagonal input X to the map may be an arbitrary complex matrix subject to that block condition.",
+      "nonvacuity": "On the one-dimensional block with entry 1, the augmentation gives the block with entry 2. This input realizes a nonzero augmented off-diagonal block.",
+      "quantifiers": "The map is defined for every square complex matrix T of the chosen order. The same map is applied to the diagonal and off-diagonal blocks.",
+      "scope_and_credit": "Example 3.5 on arXiv p. 7 uses the trace coefficient one. The fixed TrureTuring result provides a proof for that coefficient as a specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values and repeated eigenvalues remain in the lists with multiplicity. The multiset sort retains all entries and Fin n bounds the chosen position.",
+      "clause": "decreasing-spectra",
+      "conclusion": "An entry of the decreasing singular-value list is compared directly with the entry at the same position of the decreasing eigenvalue list.",
+      "definitions": "The frozen singular-value definition takes the square roots of eigenvalues of the Gram matrix TᴴT, enumerates them with multiplicity and sorts them by ≥. The Hermitian eigenvalues use Mathlib’s decreasing eigenvalues₀.",
+      "dependencies": "Mathlib provides Hermitian eigenvalues, the Gram Hermitian witness, real square roots and multiset sorting. The target declares its own singular-value function.",
+      "hypotheses": "For singular values the augmented off-diagonal block may be any complex matrix. Its Gram matrix is Hermitian positive semidefinite, and the geometric mean is Hermitian on the right.",
+      "nonvacuity": "At n = 1 the positive scalar example has a single singular value and a single eigenvalue, with equality at the only index.",
+      "quantifiers": "For each matrix there are n entries in the spectral list, and the same one-based order position j is used on both sides of the displayed inequality.",
+      "scope_and_credit": "The decreasing conventions come from p. 1 of Lin’s restatement. The frozen target credits the fixed TrureTuring definitions and Alex Meiburg’s Physlib code for the singular-value definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive semidefinite limit gives zero when either input is zero. The Lean expression gives zero there as well, through S = R = 0 when P = 0 and through SQS = 0 when Q = 0.",
+      "clause": "matrix-geometric-mean",
+      "conclusion": "The Hermitian witness in the target has geometricMean (augment A) (augment B) as its matrix, and eigenvalues₀ gives the ordered spectrum of that mean.",
+      "definitions": "For positive definite P, functional calculus on P⁻¹ gives S = P⁻¹ᐟ² and R = P¹ᐟ². Then R(SQS)¹ᐟ²R is the formula in the README and, by symmetry, equals Lin’s p. 1 formula written with Q as base.",
+      "dependencies": "Mathlib supplies matrix inverse, real powers, the continuous functional calculus and its Hermitian predicate. The domain restriction needed for the mean follows from W.",
+      "hypotheses": "The principal diagonal blocks of W are positive semidefinite. Each augmented diagonal block therefore is positive definite if its original block is nonzero, or zero if its original block is zero.",
+      "nonvacuity": "For n = 1 and A = B = X = [1], the two mean inputs both equal [2], so the standard mean is [2] and the right side is a positive eigenvalue.",
+      "quantifiers": "The right side uses the mean only at P = Φ(A) and Q = Φ(B), for each admissible positive semidefinite block matrix and each index.",
+      "scope_and_credit": "Lin defines the positive definite mean and its semidefinite extension on pp. 1–2. The frozen Lean formula is used on its positive definite and zero cases required by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes both endpoints of the paper’s index range and preserves equality because it uses ≤. Fin 0 contributes no spectral position.",
+      "clause": "componentwise-g-property",
+      "conclusion": "The frozen ≤ has the same direction as Definition 1.1(iv) with the augmented blocks substituted. It gives a single comparison at every rank.",
+      "definitions": "The left side is the decreasing singular-value list of Φ(X). The right side is the decreasing Hermitian spectrum of the geometric mean of Φ(A) and Φ(B).",
+      "dependencies": "The target uses its own augmentation, singular-value and mean definitions with Mathlib matrix operations. No upstream solution theorem is used in the statement.",
+      "hypotheses": "The positive semidefiniteness of the original W is the only matrix hypothesis. Example 3.5 reports positive partial transpose of the augmented block as prior work, so positivity of the augmented block follows.",
+      "nonvacuity": "For order one with all three original entries equal to 1, both spectra equal 2 at their sole index and the positive semidefinite premise is satisfied.",
+      "quantifiers": "The universal quantifier covers every block order, every admissible A, X, B and each index. Lean’s j.val is one smaller than the displayed position j, with the same bound n.",
+      "scope_and_credit": "Minghua Lin poses the g-property question in Example 3.5. The separately credited team result proves this universal direction. The Ψ map in Example 3.6 has its own questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular but nonzero principal block becomes positive definite by the strictly positive trace shift. A genuinely zero block is covered by the zero mean.",
+      "clause": "singular-and-zero-blocks",
+      "conclusion": "When A or B is zero, the augmented off-diagonal block and the mean both vanish. The same indexed inequality therefore gives zero on both sides.",
+      "definitions": "Augmentation shifts a positive semidefinite block by its nonnegative trace times the identity. The limiting geometric mean is defined even when an augmented block vanishes.",
+      "dependencies": "This boundary correspondence uses positivity of principal blocks, the positive trace of a nonzero positive semidefinite matrix and the zero-input limit of the mean.",
+      "hypotheses": "A zero principal block in a positive semidefinite two-by-two block matrix forces the adjoining off-diagonal block to be zero. No rank assumption is needed.",
+      "nonvacuity": "At order two, A = B = diag(1,0) and X = 0 give singular nonzero diagonal blocks. At order one, A = X = 0 and B = [1] realize a zero-block case.",
+      "quantifiers": "All singular diagonal blocks and both zero-block cases lie in the universal range, with every index available when the order is positive.",
+      "scope_and_credit": "Lin assumes positive semidefiniteness on p. 7 and explicitly extends the geometric mean on p. 2. These hypotheses include every rank of the original diagonal blocks.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec3648444ad615efeccee3d3fa66e8e44cf6cb39dee3c854a92dfa57d5c20dcc",
+  "repository": "lean4human/L4H-20261209-172157-F02E-LinTraceAugmentationGProperty",
+  "reviewer_operation": "site-review-wHb0p0TTKp_aLelm9dngX0gcKr0k4uTEwUdUg_BGuOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The common hypothesis before Examples 3.5–3.6 and the positive semidefinite block convention on p. 1 fix the complex domain and original matrix assumption. Example 3.5 supplies the coefficient-one trace augmentation, while pp. 1–2 specify spectral ordering, the geometric mean and its limiting extension. Applying Definition 1.1(iv) to the three augmented blocks gives the frozen inequality at every rank. The two zero-input cases agree with the limiting mean and Fin 0 adds no rank. This covers the full Example 3.5 question, which Lin restates in §5 by reference to the example.",
+  "source_digest": "36044e4a1feb3d9a54e8310c14def075537a8779485ac64cdfb0f541873e550b",
+  "target_id": "proposition"
+}
